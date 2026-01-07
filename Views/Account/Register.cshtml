@@ -1,0 +1,53 @@
+﻿@using MvcMovie.Models.ViewModels
+@model RegisterViewModel
+
+<h2>Create Account</h2>
+
+<form asp-action="Register" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All"></div>
+
+    <div>
+        <label asp-for="FullName">Full Name</label>
+        <input asp-for="FullName" />
+        <span asp-validation-for="FullName"></span>
+    </div>
+
+    <div>
+        <label asp-for="Email"></label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label asp-for="PhoneNumber">Phone Number</label>
+        <input asp-for="PhoneNumber" />
+    </div>
+
+    <label>Company</label>
+    <select asp-for="Tenant">
+        <option value="natwest">NatWest</option>
+        <option value="hsbc">HSBC</option>
+        <option value="vodafone">Vodafone</option>
+        <option value="o2">O2</option>
+    </select>
+
+    <div>
+        <label asp-for="Password"></label>
+        <input asp-for="Password" type="password"/>
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <div>
+        <label asp-for="ConfirmPassword">Confirm Password</label>
+        <input asp-for="ConfirmPassword" type="password"/>
+        <span asp-validation-for="ConfirmPassword"></span>
+    </div>
+
+    <button type="submit">Create Account</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

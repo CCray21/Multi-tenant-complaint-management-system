@@ -1,0 +1,77 @@
+﻿@model MvcMovie.Models.Complaint
+
+<h2>Complaint #@Model.Id</h2>
+
+<ul>
+    <li><strong>Company:</strong> @Model.Company</li>
+    <li><strong>Category:</strong> @Model.Category</li>
+    <li><strong>Description:</strong> @Model.Description</li>
+    <li><strong>Date:</strong> @Model.DateOfIssue</li>
+    <li><strong>Preferred contact:</strong> @Model.PreferredContactMethod</li>
+</ul>
+
+<h3>Evidence</h3>
+
+@if (Model.Evidence != null && Model.Evidence.Length > 0)
+{
+    var inlineUrl = Url.Action("Evidence", "Complaints", new { id = Model.Id });
+    var downloadUrl = Url.Action("DownloadEvidence", "Complaints", new { id = Model.Id });
+
+    if (!string.IsNullOrWhiteSpace(Model.ImageContentType) &&
+         Model.ImageContentType.StartsWith("image/"))
+    {
+        <img src="@inlineUrl" alt="Evidence image" style="max-width:100%; height:auto;" />
+        <p><a href="@downloadUrl">Download image</a></p>
+    }
+    else
+    {
+        <p><a href="@downloadUrl">Download evidence</a></p>
+    }
+}
+else
+{
+    <p>No evidence uploaded.</p>
+}
+@if (User.IsInRole("HelpDeskAgent") && Model.Status == ComplaintStatus.Submitted)
+{
+    <a asp-action="Assign"
+       asp-controller="Complaints"
+       asp-route-id="@Model.Id"
+       class="btn btn-primary">
+        Escalate to Support
+    </a>
+}
+@if (Model.Status == ComplaintStatus.ResolvedPendingConfirmation)
+{
+    <p><strong>Resolved at:</strong> @(Model.ResolvedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</p>
+
+    @if (!string.IsNullOrWhiteSpace(Model.ResolutionNotes))
+    {
+        <p><strong>Resolution notes:</strong> @Model.ResolutionNotes</p>
+    }
+}
+
+@if (User.IsInRole("Support") && Model.Status == ComplaintStatus.Assigned)
+{
+    <h3>Resolve complaint</h3>
+
+    <form asp-action="Resolve" asp-controller="Complaints" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="Id" value="@Model.Id" />
+
+        <label for="ResolutionNotes">Resolution notes</label>
+        <textarea id="ResolutionNotes" name="ResolutionNotes" rows="4" required></textarea>
+
+        <br />
+
+        <button type="submit">Mark as Resolved</button>
+    </form>
+}
+@if (User.IsInRole("Customer") && Model.Status == ComplaintStatus.ResolvedPendingConfirmation)
+{
+    <form asp-action="ConfirmSolved" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+        <button type="submit">Confirm solved (Close)</button>
+    </form>
+}

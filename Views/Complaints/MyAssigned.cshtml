@@ -1,0 +1,38 @@
+﻿@model List<MvcMovie.Models.Complaint>
+
+<h2>Support Queue (Escalated)</h2>
+
+@if (!Model.Any())
+{
+    <p>No escalated complaints right now.</p>
+}
+else
+{
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Company</th>
+                <th>Category</th>
+                <th>Escalated</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.FullName</td>
+                    <td>@c.Company</td>
+                    <td>@c.Category</td>
+                    <td>@(c.EscalatedAt?.ToString("yyyy-MM-dd HH:mm") ?? "-")</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@c.Id">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

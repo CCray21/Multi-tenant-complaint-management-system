@@ -1,0 +1,39 @@
+﻿@model MvcMovie.Models.ViewModels.CreateComplaintViewModel
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All"></div>
+
+    <label asp-for="Company"></label>
+    <select asp-for="Company">
+        <option value="NatWest">NatWest</option>
+        <option value="HSBC">HSBC</option>
+        <option value="Vodafone">Vodafone</option>
+        <option value="O2">O2</option>
+    </select>
+
+    <label asp-for="Category"></label>
+    <select asp-for="Category">
+        <option value="billing">Billing</option>
+        <option value="internet">Internet</option>
+        <option value="account">Account</option>
+        <option value="other">Other</option>
+    </select>
+
+    <label asp-for="Description"></label>
+    <textarea asp-for="Description"></textarea>
+
+    <label asp-for="DateOfIssue"></label>
+    <input asp-for="DateOfIssue" type="date" />
+
+    <label asp-for="PreferredContactMethod"></label>
+    <select asp-for="PreferredContactMethod">
+        <option value="email">Email</option>
+        <option value="phone">Phone</option>
+    </select>
+
+    <label asp-for="Evidence"></label>
+    <input asp-for="Evidence" type="file" />
+
+    <button type="submit">Submit</button>
+</form>

@@ -1,0 +1,40 @@
+﻿@model List<MvcMovie.Models.Complaint>
+
+<h2>HelpDesk Queue – New Complaints</h2>
+
+@if (!Model.Any())
+{
+    <p>No new complaints waiting for triage.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Customer</th>
+                <th>Company</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.Id</td>
+                    <td>@c.FullName</td>
+                    <td>@c.Company</td>
+                    <td>@c.Category</td>
+                    <td>@c.DateOfIssue</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@c.Id">
+                            Review
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

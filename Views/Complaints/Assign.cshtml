@@ -1,0 +1,18 @@
+﻿@model MvcMovie.Models.ViewModels.AssignComplaintViewModel
+
+<h2>Assign to Support</h2>
+
+<form asp-action="Assign" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="ComplaintId" />
+
+    <label for="SupportUserId">Support person</label>
+    <select id="SupportUserId" asp-for="SupportUserId">
+        @foreach (var u in (IEnumerable<dynamic>)ViewBag.SupportUsers)
+        {
+            <option value="@u.Id">@u.FullName</option>
+        }
+    </select>
+
+    <button type="submit">Assign</button>
+</form>

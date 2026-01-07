@@ -1,0 +1,56 @@
+﻿@using MvcMovie.Models.ViewModels
+@model PhoneComplaintViewModel
+
+<h2>Log Complaint (Phone Call)</h2>
+
+<form method="post">
+    @Html.AntiForgeryToken()
+
+    <fieldset>
+        <legend>Customer Details</legend>
+
+        <label>Email</label>
+        <input asp-for="CustomerEmail" />
+        <span asp-validation-for="CustomerEmail"></span>
+
+        <label>Full Name</label>
+        <input asp-for="CustomerFullName" />
+
+        <label>Phone Number</label>
+        <input asp-for="CustomerPhoneNumber" />
+    </fieldset>
+
+    <fieldset>
+        <legend>Complaint Details</legend>
+
+        <label>Company*</label>
+        <select asp-for="Company">
+            <option value="natwest">NatWest</option>
+            <option value="HSBC">HSBC</option>
+            <option value="vodafone">Vodafone</option>
+            <option value="o2">O2</option>
+        </select>
+
+        <label>Category*</label>
+        <select asp-for="Category">
+            <option value="billing">Billing</option>
+            <option value="internet">Internet</option>
+            <option value="account">Account</option>
+            <option value="other">Other</option>
+        </select>
+
+        <label>Description</label>
+        <textarea asp-for="Description"></textarea>
+
+        <label>Date of Issue</label>
+        <input asp-for="DateOfIssue" type="date" />
+
+        <label>Preferred Contact</label>
+        <select asp-for="PreferredContactMethod">
+            <option>Email</option>
+            <option>Phone</option>
+        </select>
+    </fieldset>
+
+    <button type="submit">Submit Complaint</button>
+</form>
